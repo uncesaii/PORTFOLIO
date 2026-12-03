@@ -1,0 +1,192 @@
+:root {
+  --accent: #d63447;
+  --hero-overlay: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.25) 45%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Hero background: use the real profile photo instead of the stock template image. */
+.cover-v1.hero-ako {
+  background-color: #000;
+  background-image: var(--hero-overlay), url('/images/ako.jpg');
+  background-position: center 30%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Text reveal */
+.gsap-reveal {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.gsap-reveal .cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #0b0b0b;
+  transform: translateX(0);
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gsap-reveal.is-revealed .cover {
+  transform: translateX(101%);
+}
+
+/* Hero reveal */
+.gsap-reveal-hero {
+  line-height: 0;
+}
+
+.gsap-reveal-hero .reveal-wrap {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.gsap-reveal-hero .reveal-wrap .cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin-left: -100%;
+  background: var(--accent);
+}
+
+.gsap-reveal-hero .reveal-wrap .reveal-content {
+  z-index: 1;
+  display: inline-block;
+  line-height: 1.5;
+  transform: translateX(-100%);
+}
+
+.gsap-reveal-hero.is-revealed .reveal-wrap .cover {
+  animation: hero-cover 1.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.gsap-reveal-hero.is-revealed .reveal-wrap .reveal-content {
+  transform: translateX(0);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.85s;
+}
+
+@keyframes hero-cover {
+  0% {
+    margin-left: -100%;
+  }
+  45% {
+    margin-left: 0;
+  }
+  55% {
+    margin-left: 0;
+  }
+  100% {
+    margin-left: 102%;
+  }
+}
+
+/* Image reveal */
+.gsap-reveal-img .reveal-wrap {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.gsap-reveal-img .reveal-wrap .cover {
+  margin-left: -100%;
+  transition: margin-left 1s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.gsap-reveal-img.is-revealed .reveal-wrap .cover {
+  margin-left: 102%;
+}
+
+.gsap-reveal-img .reveal-wrap .reveal-content {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.5s ease 0.45s,
+    visibility 0.5s ease 0.45s;
+}
+
+.gsap-reveal-img.is-revealed .reveal-wrap .reveal-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Contact form feedback */
+.form-status {
+  margin-top: 1rem;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.form-status--success {
+  color: #7ee2a8;
+}
+
+.form-status--error {
+  color: #ff8a95;
+}
+
+.field-error {
+  display: block;
+  margin-top: 6px;
+  color: #ff8a95;
+  font-size: 12px;
+}
+
+.contact-submit[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Footer */
+.unslate_co--footer .site-copyright a {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Keep the hero readable on very small screens. */
+@media (max-width: 575.98px) {
+  .cover-v1.hero-ako {
+    background-position: center 22%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gsap-reveal .cover,
+  .gsap-reveal-img .reveal-wrap .cover {
+    display: none !important;
+  }
+
+  .gsap-reveal-hero .reveal-wrap .cover {
+    display: none !important;
+  }
+
+  .gsap-reveal-hero .reveal-wrap .reveal-content {
+    transform: none !important;
+  }
+
+  .gsap-reveal-img .reveal-wrap .reveal-content {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
