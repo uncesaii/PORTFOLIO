@@ -14,6 +14,7 @@ const leftLinks = [
 
 const rightLinks = [
   { id: 'skills-section', label: 'Skills' },
+  { id: 'achievements-section', label: 'Achievements' },
   { id: 'contact-section', label: 'Contact' },
 ] as const;
 

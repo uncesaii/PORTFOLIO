@@ -43,6 +43,12 @@ export function About() {
                 the Information Technology Student Society (ITSS).
               </Reveal>
             </p>
+            <p className="mb-4">
+              <Reveal>
+                I&rsquo;m a Certified Cybersecurity Professional (CCP) through Appkademiya, and I
+                recently placed 1st in the Shinigami.ph Mini CTF, solving all 17 challenges.
+              </Reveal>
+            </p>
             <p className="gsap-reveal-group">
               <Reveal>
                 <a href="#contact-section" className="btn btn-outline-pill btn-custom-light mr-2">

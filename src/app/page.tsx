@@ -1,4 +1,5 @@
 import { About } from '@/components/About';
+import { Achievements } from '@/components/Achievements';
 import { Contact } from '@/components/Contact';
 import { Hero } from '@/components/Hero';
 import { Portfolio } from '@/components/Portfolio';
@@ -13,6 +14,7 @@ export default function HomePage() {
       <About />
       <Services />
       <Skills />
+      <Achievements />
       <Contact />
     </main>
   );
